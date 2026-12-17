@@ -1,0 +1,39 @@
+﻿version: "2.1"
+shared_state_file: "workspace_state.json"
+
+agents:
+  - id: ats_gap_analyst
+    name: "ATS & Gap Analyst Agent"
+    spec_file: "agents/01_ats_gap_analyst.md"
+    depends_on: ["raw_resume", "raw_jd"]
+    produces: ["candidate_profile", "jd_requirements", "gap_scorecard"]
+
+  - id: infra_architect
+    name: "Docker & Kubernetes Architect Agent"
+    spec_file: "agents/02_infra_architect.md"
+    depends_on: ["jd_requirements", "gap_scorecard"]
+    produces: ["docker_compose_yaml", "k8s_platform_yaml", "network_policies_yaml"]
+
+  - id: sre_ci_engineer
+    name: "SRE & CI/CD Automation Agent"
+    spec_file: "agents/03_sre_ci_engineer.md"
+    depends_on: ["docker_compose_yaml", "k8s_platform_yaml"]
+    produces: ["platform_ops_py", "github_actions_ci_yml"]
+
+  - id: interview_coach
+    name: "Kubernetes Interview & STAR Coach Agent"
+    spec_file: "agents/04_interview_coach.md"
+    depends_on: ["candidate_profile", "jd_requirements", "gap_scorecard"]
+    produces: ["top_100_qna", "star_behavioral_matrix"]
+
+  - id: portfolio_packager
+    name: "Resume & Portfolio Packager Agent"
+    spec_file: "agents/05_portfolio_packager.md"
+    depends_on: ["candidate_profile", "gap_scorecard", "k8s_platform_yaml", "platform_ops_py"]
+    produces: ["tailored_resume_md", "github_readme_md", "cover_letter_md", "linkedin_post_md"]
+
+  - id: terraform_gitops_agent
+    name: "Terraform & Argo CD GitOps Agent"
+    spec_file: "agents/06_terraform_gitops.md"
+    depends_on: ["k8s_platform_yaml", "jd_requirements"]
+    produces: ["terraform_eks_tf", "argocd_gitops_yaml"]
