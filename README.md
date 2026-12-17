@@ -1,5 +1,7 @@
 ﻿# `jobseeker-friend` — Extensible Multi-Agent Career Accelerator for Kubernetes & Cloud Engineers
 
+[![Validate Multi-Agent Framework](https://github.com/vivekmahajen-star/jobseeker-friend/actions/workflows/validate-agents.yml/badge.svg)](https://github.com/vivekmahajen-star/jobseeker-friend/actions/workflows/validate-agents.yml)
+
 An open-source, plugin-driven **Multi-Agent AI Framework** built for engineers targeting **Kubernetes, Docker, Cloud Platform, and SRE** roles. Instead of generating generic career advice, `jobseeker-friend` ingests a candidate's **current resume** and a **target job requisition**, audits ATS keyword gaps, and orchestrates specialized agents to generate verifiable hands-on proof of work, deep interview preparation, and an ATS-aligned application package.
 
 ## Multi-Agent Collaboration Architecture
@@ -91,3 +93,4 @@ jobseeker-friend/
 ## Core Design Principles
 - **Zero-Fabrication Integrity:** Agents are strictly prohibited from inventing employers, dates, degrees, or certifications; skill gaps are closed exclusively through verifiable hands-on proof-of-concept labs.
 - **Zero External Dependencies:** `orchestrator.py` uses only Python's standard library (`json`, `os`, `re`, `urllib.request`) for maximum portability across Linux, macOS, and Windows environments.
+
