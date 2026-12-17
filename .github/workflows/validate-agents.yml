@@ -1,0 +1,41 @@
+﻿name: Validate Multi-Agent Framework
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-framework:
+    name: Lint Python Orchestrator & Agent Registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile & test orchestrator.py initialization
+        run: |
+          python3 -m py_compile orchestrator.py
+          python3 orchestrator.py
+          test -f workspace_state.json
+          rm -f workspace_state.json
+
+      - name: Validate agents_registry.yaml & verify all agent spec files exist
+        run: |
+          python3 -c '
+          import os, re
+          with open("agents_registry.yaml", "r", encoding="utf-8") as f:
+              content = f.read()
+          spec_files = re.findall(r"spec_file:\s*\"([^\"]+)\"", content)
+          assert len(spec_files) >= 5, f"Expected at least 5 registered agents, found {len(spec_files)}"
+          for path in spec_files:
+              assert os.path.isfile(path), f"Missing agent spec file: {path}"
+              assert os.path.getsize(path) > 50, f"Agent spec file appears empty: {path}"
+          print(f"[PASS] Verified {len(spec_files)} registered agents and spec files: {spec_files}")
+          '
