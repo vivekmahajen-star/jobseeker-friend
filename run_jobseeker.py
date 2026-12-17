@@ -22,8 +22,8 @@ EXPORT_MAP = {
 
 def main():
     parser = argparse.ArgumentParser(description="Run jobseeker-friend on a Resume + Job Description")
-    parser.add_argument("--resume", required=True, help="Path to resume (.txt or .md)")
-    parser.add_argument("--jd", required=True, help="Path to job description (.txt or .md)")
+    parser.add_argument("--resume", default="sample_resume.txt", help="Path to resume (.txt or .md)")
+    parser.add_argument("--jd", default="sample_jd.txt", help="Path to job description (.txt or .md)")
     parser.add_argument("--out-dir", default="outputs", help="Directory to export generated files")
     args = parser.parse_args()
 
