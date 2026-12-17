@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Extensible Multi-Agent Orchestrator for jobseeker-friend.
 Resolves agent dependencies dynamically from agents_registry.yaml and executes
@@ -41,7 +41,7 @@ def load_registry_agents(path="agents_registry.yaml"):
 
 def call_agent_llm(system_prompt, context_payload):
     body = json.dumps({
-        "model": MODEL,
+        "model": MODEL, "max_tokens": int(os.getenv("AGENT_MAX_TOKENS", "600")),
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": f"Shared Workspace State:\n{json.dumps(context_payload, indent=2)}"},
@@ -53,7 +53,7 @@ def call_agent_llm(system_prompt, context_payload):
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=120) as resp:
+    with urllib.request.urlopen(req, timeout=180) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data["choices"][0]["message"]["content"]
 
@@ -64,7 +64,7 @@ def run_pipeline():
             json.dump({"raw_resume": "", "raw_jd": ""}, f, indent=2)
         return
 
-    with open(STATE_FILE, "r", encoding="utf-8") as f:
+    with open(STATE_FILE, "r", encoding="utf-8-sig") as f:
         state = json.load(f)
 
     agents = load_registry_agents()
@@ -93,3 +93,4 @@ def run_pipeline():
 
 if __name__ == "__main__":
     run_pipeline()
+

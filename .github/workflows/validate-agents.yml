@@ -39,3 +39,4 @@ jobs:
               assert os.path.getsize(path) > 50, f"Agent spec file appears empty: {path}"
           print(f"[PASS] Verified {len(spec_files)} registered agents and spec files: {spec_files}")
           '
+
