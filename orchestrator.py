@@ -44,7 +44,7 @@ def call_agent_llm(system_prompt, context_payload):
         "model": MODEL, "max_tokens": int(os.getenv("AGENT_MAX_TOKENS", "600")),
         "messages": [
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": f"Shared Workspace State:\n{json.dumps(context_payload, indent=2)}"},
+            {"role": "user", "content": f"Shared Workspace State:\n{json.dumps(context_payload, separators=(",", ":"))}"},
         ],
     }).encode("utf-8")
     req = urllib.request.Request(
@@ -53,7 +53,7 @@ def call_agent_llm(system_prompt, context_payload):
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=180) as resp:
+    with urllib.request.urlopen(req, timeout=300) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data["choices"][0]["message"]["content"]
 

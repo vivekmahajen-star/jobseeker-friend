@@ -1,0 +1,7 @@
+﻿Vivek Mahajan | Folsom, CA | vivekmahajan09@gmail.com
+30+ years IT experience (27 yrs Wells Fargo).
+- Interim Redis Manager (2024-2025): Managed Redis releases on Red Hat OpenShift (OCP), designed RBAC policies, led US & India engineering teams.
+- Senior Infrastructure Engineer (2022-2024): Supported PCF/TAS & Redis platforms, TLS certificate upgrades, capacity management, Aria Observability alerts, coached legacy monolith-to-microservices migrations.
+- IaaS SRE (2017-2020): Improved infrastructure build reliability from 27% to 80%, led weekly P1 Root Cause Analysis (RCA) meetings.
+Education: M.S. Computer Science (UCO), B.E. Computer Science (Bombay University).
+Certifications: AI-900, AZ-900, Certified Scrum Master, Six Sigma Green Belt.

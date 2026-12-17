@@ -1,0 +1,3 @@
+﻿Kubernetes Platform Engineer (6+ yrs):
+Design, deploy, and administer production Kubernetes & Docker PaaS environments.
+Configure Deployments, StatefulSets, Secrets, PV/PVC persistent storage, CoreDNS networking, LoadBalancers, ResourceQuotas, NetworkPolicies, Prometheus/Grafana observability, automated backups, and CI/CD pipelines. Experience with Redis, Terraform, and Argo CD GitOps is a strong plus.

@@ -1,4 +1,4 @@
-﻿# `jobseeker-friend` — Extensible Multi-Agent Career Accelerator for Kubernetes & Cloud Engineers
+# `jobseeker-friend` — Extensible Multi-Agent Career Accelerator for Kubernetes & Cloud Engineers
 
 [![Validate Multi-Agent Framework](https://github.com/vivekmahajen-star/jobseeker-friend/actions/workflows/validate-agents.yml/badge.svg)](https://github.com/vivekmahajen-star/jobseeker-friend/actions/workflows/validate-agents.yml)
 
@@ -54,26 +54,16 @@ jobseeker-friend/
 
 ## Quick Start
 
-1. **Initialize the Shared Workspace State:**
-   ```bash
-   python orchestrator.py
-   ```
-   *(Creates a template `workspace_state.json` ignored by Git so personal resume data never leaks.)*
-
-2. **Add Your Resume & Target Job Description:**
-   Paste your plain-text/Markdown resume into `"raw_resume"` and the job posting into `"raw_jd"` inside `workspace_state.json`.
-
-3. **Point to Your LLM Gateway (Local LiteLLM or OpenAI-Compatible Endpoint):**
-   ```bash
+1. **Run Against Sample Resume & Kubernetes Job Description:**
+   `ash
    export LITELLM_URL="http://localhost:4000/v1/chat/completions"
    export LITELLM_MASTER_KEY="sk-shasta-intel-lab-2026-998877"
    export AGENT_MODEL="enterprise-llm"
-   ```
+   export AGENT_MAX_TOKENS="250"
 
-4. **Execute the Multi-Agent Pipeline:**
-   ```bash
-   python orchestrator.py
-   ```
+   python run_jobseeker.py --resume sample_resume.txt --jd sample_jd.txt
+   `
+   *(Exports all 6 generated deliverables into outputs/ while keeping personal files gitignored.)*
 
 ## Extending Scope with New Pluggable Agents
 
